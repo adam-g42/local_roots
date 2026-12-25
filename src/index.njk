@@ -282,6 +282,8 @@ layout: base.njk
               <label class="check"><input type="checkbox" name="help" value="Posters and social media"> Posters and social media</label>
             </fieldset>
             <label>Anything else? <textarea name="message" rows="2"></textarea></label>
+            {% if turnstile.siteKey %}<div class="cf-turnstile" data-sitekey="{{ turnstile.siteKey }}" data-size="flexible" data-theme="light"></div>
+            <noscript><p>Sending this form needs JavaScript. You can <a class="ulink" href="mailto:{{ site.contact.email }}">email us</a> instead.</p></noscript>{% endif %}
             <button class="btn btn--ink" type="submit">Send offer</button>
           </form>
         </details>
@@ -306,6 +308,8 @@ layout: base.njk
               </select>
             </label>
             <label>Message <textarea name="message" rows="3" required></textarea></label>
+            {% if turnstile.siteKey %}<div class="cf-turnstile" data-sitekey="{{ turnstile.siteKey }}" data-size="flexible" data-theme="light"></div>
+            <noscript><p>Sending this form needs JavaScript. You can <a class="ulink" href="mailto:{{ site.contact.email }}">email us</a> instead.</p></noscript>{% endif %}
             <button class="btn btn--ink" type="submit">Send message</button>
           </form>
         </details>

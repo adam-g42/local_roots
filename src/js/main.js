@@ -210,6 +210,28 @@ recipeDialog?.querySelector("[data-recipe-save]")?.addEventListener("click", asy
   recipeSaved.hidden = false;
 });
 
+// Cloudflare Turnstile, the forms' bot check: only loaded once someone opens a form
+const checks = document.querySelectorAll(".cf-turnstile");
+if (checks.length) {
+  const load = () => {
+    if (document.getElementById("turnstile")) return;
+    const script = document.createElement("script");
+    script.id = "turnstile";
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async = true;
+    document.head.append(script);
+  };
+  checks.forEach((check) => {
+    const pitch = check.closest("details");
+    if (!pitch || pitch.open) load();
+    else pitch.addEventListener("toggle", load, { once: true });
+  });
+  // each check works once, so coming back to a sent form needs a new one
+  addEventListener("pageshow", (e) => {
+    if (e.persisted && window.turnstile) checks.forEach((check) => window.turnstile.reset(check));
+  });
+}
+
 // Font preview: /?font=3 tries pairing 3 from _data/fonts.json across the page
 const fontParam = Number(new URLSearchParams(location.search).get("font"));
 const fontOptions = JSON.parse(document.getElementById("font-options")?.textContent || "[]");

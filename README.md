@@ -42,6 +42,7 @@ They use these settings, under **Workers & Pages → localrootsoxford → Settin
 | `RESEND_API_KEY` | from Resend → API Keys |
 | `FORM_TO` | where form messages go (commas for more than one) |
 | `FORM_FROM` | the sender, e.g. `Local Roots <forms@localrootsoxford.co.uk>`; the domain must be verified in Resend |
+| `TURNSTILE_SECRET_KEY` | the forms' bot check, from Cloudflare → Turnstile; its public site key goes in `src/_data/turnstile.json`. Publish the site key first: once the secret is set, forms without the check are refused |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | from the GitHub OAuth app (below) |
 
 Response headers (caching, the calendar file's type) are in `src/_headers`.
